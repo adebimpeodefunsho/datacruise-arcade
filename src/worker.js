@@ -306,6 +306,13 @@ async function handleShort(request, env, ctx) {
 // migration to the custom domain.
 const CANONICAL_HOST = 'arcade.datacruise.app';
 
+// Facebook, WhatsApp etc. swallow a sentence's closing punctuation into the
+// link: "Play at arcade.datacruise.app/!" becomes a link to "/!", which 404s
+// for readers and for Googlebot. Matches trailing ! . , ; : ) ] * ' " and the
+// curly quotes / ellipsis, raw or percent-encoded, with an optional final slash.
+const STRAY_PUNCTUATION =
+  /(?:[!.,;:)\]*'"]|%(?:21|22|27|29|2A|2C|2E|3A|3B|5D)|%E2%80%(?:99|9D|A6))+\/?$/i;
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -317,6 +324,14 @@ export default {
         'https://' + CANONICAL_HOST + url.pathname + url.search,
         301,
       );
+    }
+
+    // Mangled link from a social post -> the page it was meant to reach.
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const cleanPath = url.pathname.replace(STRAY_PUNCTUATION, '');
+      if (cleanPath !== url.pathname) {
+        return Response.redirect(url.origin + (cleanPath || '/') + url.search, 301);
+      }
     }
 
     if (url.pathname === '/api/validate-license') {
