@@ -747,3 +747,13 @@ body {
   .hud > *, .hud-left, .hud-right { min-width: 0; }
   .hud-right { margin-left: auto; }
 }
+
+/* Narrow phones and larger phone text: keep the card inside the screen. */
+@media (max-width: 720px) {
+  .screen-menu { grid-template-columns: minmax(0, 1fr); }
+  .screen-menu > * { min-width: 0; overflow-wrap: break-word; }
+  .title { font-size: min(28px, 7.4vw); letter-spacing: 1px; }
+}
+@media (max-width: 480px) {
+  .diff-row { grid-template-columns: minmax(0, 1fr); }
+}

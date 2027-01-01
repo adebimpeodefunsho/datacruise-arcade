@@ -430,3 +430,10 @@ button.sky { background: var(--sky); }
    — a button hidden under a button. This bar only exists once a game is
    running, which is why the menu screens measured clean. */
 .topbar { padding-top: 60px; }
+
+/* Narrow phones and larger phone text: keep the card inside the screen. */
+@media (max-width: 480px) {
+  .screen { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 24px 18px; max-width: 100%; overflow-wrap: break-word; }
+  .card h1 { font-size: min(38px, 8vw); }
+}

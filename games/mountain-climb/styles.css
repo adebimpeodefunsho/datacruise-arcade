@@ -1173,3 +1173,9 @@ button { font-family: inherit; cursor: pointer; }
   box-shadow: 0 3px 0 var(--edge);
   transition: transform .07s ease, box-shadow .07s ease; }
 .mute-toggle:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+
+/* Narrow phones and larger phone text: keep the card inside the screen. */
+@media (max-width: 480px) {
+  .title-screen { grid-template-columns: minmax(0, 1fr); }
+  .title-card { padding-inline: 24px; max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
+}

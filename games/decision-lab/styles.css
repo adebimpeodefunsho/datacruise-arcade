@@ -707,3 +707,11 @@ button { font-family: inherit; }
 /* 44px is what a finger needs — these measured 19–43px on a phone. */
 .mute-btn { min-height: 44px; box-sizing: border-box;
   display: inline-flex; align-items: center; justify-content: center; }
+
+/* Narrow phones and larger phone text: keep the card inside the screen. */
+@media (max-width: 480px) {
+  .final-end-screen { padding-inline: 12px; }
+  .final-end-card { padding-inline: 14px; min-width: 0; }
+  .final-table { font-size: 13px; }
+  .final-table th, .final-table td { padding: 6px 5px; overflow-wrap: anywhere; }
+}

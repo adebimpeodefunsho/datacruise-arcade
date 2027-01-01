@@ -426,3 +426,15 @@ button.ghost[disabled] { box-shadow: none; }
   box-shadow: 0 3px 0 var(--edge);
   transition: transform .07s ease, box-shadow .07s ease; }
 .sound-toggle:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+
+/* Narrow phones and larger phone text: keep the card inside the screen. */
+@media (max-width: 480px) {
+  .screen { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 24px 18px; max-width: 100%; overflow-wrap: break-word; }
+  .card h1 { font-size: min(38px, 9.5vw); }
+}
+@media (max-width: 480px) {
+  .diff-pill { min-width: 0; }
+  .diff-label { letter-spacing: 0; }
+  .diff-best { letter-spacing: 0; }
+}

@@ -735,3 +735,8 @@ html, body {
    how long was left. This header only exists once a game is running, which
    is why a check of the menu screen missed it. */
 .game-header { padding-top: 60px; }
+
+/* Narrow phones and larger phone text: keep the card inside the screen. */
+@media (max-width: 480px) {
+  .start-card { padding: 28px 20px; max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
+}
